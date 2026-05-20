@@ -284,7 +284,7 @@ exec --no-startup-id clipit
 # exec_always --no-startup-id sbxkb
 #exec --no-startup-id start_conky_maia
 # exec --no-startup-id start_conky_green
-exec --no-startup-id xautolock -time 60 -locker blurlock
+#exec --no-startup-id xautolock -time 1 -locker /usr/bin/blurlock
 exec_always --no-startup-id ff-theme-util
 exec_always --no-startup-id fix_xcursor
 exec_always --no-startup-id $HOME/.config/polybar/launch.sh
@@ -422,3 +422,11 @@ mode "$mode_gaps_outer" {
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5%
 bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5%
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle
+
+# Настройка DPMS: экран гаснет через 30 минут
+exec --no-startup-id xset dpms 1800 1800 1800
+exec --no-startup-id xset s off
+exec --no-startup-id xset s noblank
+
+# Автоматическая блокировка через 29 минут простоя
+exec --no-startup-id xautolock -time 29 -locker /usr/bin/blurlock -detectsleep
